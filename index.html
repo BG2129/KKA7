@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinau KKA Kelas VII — Persiapan ASAS Gasal 2026/2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        scratchOp: '#59C059',      // Hijau Operator Scratch
+                        scratchBlock: '#FF6680',   // Pink My Blocks Scratch
+                        scratchCtrl: '#FFAB19',    // Kuning/Oranye Control Scratch
+                        scratchMotion: '#4C97FF',  // Biru Motion Scratch
+                        scratchLook: '#9966FF',    // Ungu Looks Scratch
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        /* Latar belakang titik-titik halus (Dot Grid) khas kanvas Scratch */
+        .bg-scratch-dots {
+            background-color: #FFFFFF;
+            background-image: radial-gradient(#CBD5E1 1.5px, transparent 1.5px);
+            background-size: 22px 22px;
+        }
+        .bg-soft-dots {
+            background-image: radial-gradient(rgba(14, 165, 233, 0.14) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        .card-elevated {
+            box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(14, 165, 233, 0.06);
+        }
+        /* Animasi Melayang */
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatY 3.8s ease-in-out infinite;
+        }
+        /* Gaya Blok Scratch Visual */
+        .scratch-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #59C059;
+            border: 2px solid #389438;
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 0 #389438;
+        }
+        .scratch-hex {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #59C059;
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 5px 16px;
+            clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+            font-size: 0.8rem;
+        }
+        .scratch-input {
+            background: #FFFFFF;
+            color: #0F172A;
+            padding: 1px 8px;
+            border-radius: 9999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .scratch-myblock {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #FF6680;
+            border: 2px solid #E64D66;
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            box-shadow: 0 3px 0 #D93B54;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #BAE6FD; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }
+    </style>
+</head>
+<body class="bg-slate-50 bg-soft-dots min-h-screen flex flex-col">
+
+    <!-- STICKY TOP NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-sky-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-md shrink-0">
+                    <!-- Puzzle Block SVG Icon -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-sm sm:text-base md:text-lg text-slate-900 tracking-tight leading-tight">
+                            Sinau KKA Kelas VII
+                        </h1>
+                        <span class="hidden md:inline-block px-2.5 py-0.5 text-[11px] font-bold bg-pink-100 text-pink-700 rounded-full border border-pink-200">
+                            Koding & Kecerdasan Artifisial
+                        </span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Persiapan ASAS Gasal Tahun Pelajaran 2026/2027</p>
+                </div>
+            </div>
+
+            <!-- Timer & Support Button -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Mini Timer Widget -->
+                <div class="flex items-center gap-1.5 bg-sky-50 border border-sky-200 px-2.5 py-1.5 rounded-full text-xs font-mono font-bold text-sky-900" title="Timer Simulasi Ujian 90 Menit">
+                    <i data-lucide="timer" class="w-3.5 h-3.5 text-sky-600"></i>
+                    <span id="timer-display">90:00</span>
+                    <button id="btn-timer" onclick="toggleTimer()" class="ml-1 px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-sans font-bold hover:bg-sky-700 transition">
+                        Mulai
+                    </button>
+                    <button onclick="resetTimer()" class="p-0.5 text-slate-400 hover:text-sky-700 transition" title="Reset Timer">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                    </button>
+                </div>
+
+                <!-- Tombol Dukungan Kreator -->
+                <a href="https://sociabuzz.com/nipp21" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200">
+                    <span>☕</span>
+                    <span>Traktir Kopi</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden bg-scratch-dots border-b border-sky-100">
+        <!-- Dekorasi Blok Scratch & Simbol Mengambang -->
+        <div class="hidden lg:block pointer-events-none select-none">
+            <div class="absolute top-6 left-8 opacity-80">
+                <span class="scratch-pill text-xs"><span class="scratch-input">skor</span> + <span class="scratch-input">10</span></span>
+            </div>
+            <div class="absolute bottom-6 left-12 opacity-80">
+                <span class="scratch-myblock text-xs">🧩 Lompat_Tinggi (15)</span>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                <!-- Teks Utama & Tab Navigasi -->
+                <div class="text-center lg:text-left max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-3">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        <span>Sesuai Kisi-Kisi Resmi ASAS Gasal KKA TP 2026/2027</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight mb-3">
+                        Rangkuman & Prediksi Soal <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-purple-600 to-pink-500">Koding & AI Kelas VII</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
+                        Pelajari <strong>Berpikir Komputasional</strong>, <strong>Flowchart</strong>, <strong>Pengelolaan Data</strong>, <strong>Blok Operator</strong>, hingga <strong>My Blocks</strong> lengkap dengan simulasi interaktif dan 40 soal prediksi berstandar HOTS!
+                    </p>
+
+                    <!-- 3 Tab Navigasi Utama -->
+                    <div class="inline-flex flex-wrap sm:flex-nowrap p-1.5 bg-slate-100/90 rounded-2xl border border-slate-200/80 shadow-inner w-full sm:w-auto gap-1.5">
+                        <button id="tab-btn-rangkuman" onclick="switchTab('rangkuman')"
+                                class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-sky-700 shadow-sm">
+                            <i data-lucide="book-open" class="w-4 h-4 text-sky-600"></i>
+                            <span>Rangkuman Materi</span>
+                        </button>
+                        <button id="tab-btn-simulasi" onclick="switchTab('simulasi')"
+                                class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-emerald-700">
+                            <i data-lucide="cpu" class="w-4 h-4 text-emerald-500"></i>
+                            <span>Simulasi Blok & Flowchart</span>
+                        </button>
+                        <button id="tab-btn-soal" onclick="switchTab('soal')"
+                                class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-pink-600">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-pink-500"></i>
+                            <span>Prediksi Soal (40 Soal)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hiasan Ilustrasi SVG Robot AI Lucu + Blok Koding -->
+                <div class="w-full max-w-xs sm:max-w-sm shrink-0">
+                    <div class="bg-gradient-to-br from-sky-50 via-purple-50/70 to-pink-50/80 border-2 border-sky-200 rounded-3xl p-4 card-elevated animate-float">
+                        <svg viewBox="0 0 320 175" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background Card -->
+                            <rect x="8" y="8" width="304" height="159" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                            
+                            <!-- Robot AI Lucu di Sisi Kiri -->
+                            <line x1="65" y1="26" x2="65" y2="42" stroke="#8B5CF6" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="65" cy="23" r="5" fill="#FF6680"/>
+                            <rect x="33" y="42" width="64" height="50" rx="14" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5"/>
+                            <!-- Layar Wajah Robot -->
+                            <rect x="41" y="50" width="48" height="32" rx="8" fill="#0F172A"/>
+                            <circle cx="54" cy="64" r="4.5" fill="#38BDF8"/>
+                            <circle cx="76" cy="64" r="4.5" fill="#38BDF8"/>
+                            <path d="M58 73Q65 78 72 73" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Badan Robot -->
+                            <rect x="40" y="96" width="50" height="42" rx="10" fill="#F3E8FF" stroke="#8B5CF6" stroke-width="2.2"/>
+                            <rect x="51" y="106" width="28" height="14" rx="4" fill="#FFFFFF" stroke="#C4B5FD"/>
+                            <text x="65" y="116" text-anchor="middle" fill="#7C3AED" font-family="monospace" font-size="8" font-weight="bold">AI-07</text>
+                            <line x1="25" y1="106" x2="40" y2="106" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="90" y1="106" x2="105" y2="106" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/>
+
+                            <!-- Susunan Blok Koding Scratch di Sisi Kanan -->
+                            <!-- Blok Kuning Control -->
+                            <path d="M122 30H295V52H145L140 56H130L125 52H122V30Z" fill="#FFAB19" stroke="#D97706" stroke-width="1.5"/>
+                            <text x="130" y="44" fill="#FFFFFF" font-family="sans-serif" font-size="8.5" font-weight="bold">jika</text>
+                            <!-- Blok Hijau Operator di dalam If -->
+                            <polygon points="156,34 252,34 258,41 252,48 156,48 150,41" fill="#59C059" stroke="#389438" stroke-width="1.2"/>
+                            <text x="204" y="44" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="7.5" font-weight="bold">nilai &gt; 80 dan hadir</text>
+                            <text x="263" y="44" fill="#FFFFFF" font-family="sans-serif" font-size="8.5" font-weight="bold">maka</text>
+
+                            <!-- Blok Pink My Blocks -->
+                            <path d="M134 55H288V79H156L151 83H141L136 79H134V55Z" fill="#FF6680" stroke="#E64D66" stroke-width="1.5"/>
+                            <text x="142" y="70" fill="#FFFFFF" font-family="sans-serif" font-size="8.5" font-weight="bold">🧩 Rayakan_Juara (</text>
+                            <rect x="234" y="59" width="38" height="14" rx="7" fill="#FFFFFF"/>
+                            <text x="253" y="69" text-anchor="middle" fill="#E64D66" font-family="monospace" font-size="7.5" font-weight="bold">"Hebat"</text>
+                            <text x="275" y="70" fill="#FFFFFF" font-family="sans-serif" font-size="8.5" font-weight="bold">)</text>
+
+                            <!-- Blok Ungu Looks -->
+                            <path d="M134 82H288V106H156L151 110H141L136 106H134V82Z" fill="#9966FF" stroke="#7C3AED" stroke-width="1.5"/>
+                            <text x="142" y="97" fill="#FFFFFF" font-family="sans-serif" font-size="8" font-weight="bold">katakan</text>
+                            <rect x="178" y="86" width="102" height="14" rx="7" fill="#59C059"/>
+                            <text x="229" y="96" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="7.2" font-weight="bold">gabung "Skor: " skor</text>
+
+                            <!-- Mini Flowchart Badge di Bawah -->
+                            <rect x="122" y="120" width="173" height="32" rx="10" fill="#F0F9FF" stroke="#BAE6FD"/>
+                            <text x="208" y="134" text-anchor="middle" fill="#0369A1" font-family="sans-serif" font-size="8" font-weight="bold">40 Soal Prediksi • PG, Jodohkan, Uraian</text>
+                            <text x="208" y="145" text-anchor="middle" fill="#0284C7" font-family="monospace" font-size="7.5">Kisi-Kisi ASAS Gasal 2026/2027</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: RANGKUMAN MATERI LENGKAP (5 BAB SESUAI KISI-KISI)        -->
+        <!-- =============================================================== -->
+        <div id="view-rangkuman" class="space-y-6">
+
+            <!-- Filter Bab & Pencarian Cepat -->
+            <div class="bg-white p-4 rounded-3xl border border-sky-200/80 card-elevated flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1 flex items-center gap-1">
+                        <i data-lucide="filter" class="w-3.5 h-3.5 text-sky-600"></i> Bab:
+                    </span>
+                    <button onclick="filterMateri('all', this)" class="materi-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition">Semua (5)</button>
+                    <button onclick="filterMateri('bab1', this)" class="materi-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-sky-900 hover:bg-sky-100 transition">1. Berpikir Komputasional</button>
+                    <button onclick="filterMateri('bab2', this)" class="materi-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 hover:bg-amber-100 transition">2. Algoritma & Flowchart</button>
+                    <button onclick="filterMateri('bab3', this)" class="materi-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 hover:bg-purple-100 transition">3. Pengelolaan Data</button>
+                    <button onclick="filterMateri('bab4', this)" class="materi-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition">4. Blok Operator</button>
+                    <button onclick="filterMateri('bab5', this)" class="materi-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-50 text-pink-900 hover:bg-pink-100 transition">5. My Blocks</button>
+                </div>
+                <div class="relative w-full lg:w-60">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" oninput="searchMateri(this.value)" placeholder="Cari kata kunci materi..."
+                           class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:border-sky-400 focus:bg-white transition">
+                </div>
+            </div>
+
+            <!-- BAB 1: BERPIKIR KOMPUTASIONAL -->
+            <article data-bab="bab1" class="materi-card bg-white rounded-3xl border border-sky-200/80 card-elevated overflow-hidden">
+                <div class="bg-gradient-to-r from-sky-50 via-blue-50/70 to-white px-5 sm:px-7 py-4 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-sky-500 text-white font-mono font-extrabold flex items-center justify-center shadow-sm">01</span>
+                        <div>
+                            <h3 class="font-extrabold text-base sm:text-lg text-slate-900">Berpikir Komputasional (Computational Thinking)</h3>
+                            <p class="text-xs text-slate-500">Pemetaan Kisi-Kisi: PG No. 1–5 • Menjodohkan No. 26–28 • Uraian No. 36</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-xs font-bold">4 Pilar Pemecahan Masalah</span>
+                </div>
+                <div class="p-5 sm:p-7 space-y-4 text-sm text-slate-700 leading-relaxed">
+                    <p class="text-xs sm:text-sm bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <strong>Pengertian:</strong> <em>Berpikir Komputasional</em> adalah cara berpikir sistematis, logis, dan terstruktur untuk merumuskan serta menyelesaikan masalah kompleks secara efektif dan efisien sehingga solusinya dapat dijalankan oleh manusia maupun komputer.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+                            <div class="font-extrabold text-sky-900 text-xs uppercase tracking-wider mb-1.5">1. Dekomposisi (Decomposition)</div>
+                            <p class="text-xs text-slate-600 mb-2">Memecah masalah besar dan rumit menjadi bagian-bagian kecil agar lebih mudah dikelola.</p>
+                            <div class="bg-white p-2.5 rounded-xl border border-sky-100 text-[11px] text-slate-700">
+                                <strong>Contoh:</strong> Saat membersihkan rumah, tugas dipecah menjadi menyapu lantai, mengepel, mengelap kaca, dan merapikan kamar.
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200">
+                            <div class="font-extrabold text-purple-900 text-xs uppercase tracking-wider mb-1.5">2. Pengenalan Pola (Pattern Recognition)</div>
+                            <p class="text-xs text-slate-600 mb-2">Mengamati kesamaan, ciri berulang, atau tren dari data untuk memprediksi solusi.</p>
+                            <div class="bg-white p-2.5 rounded-xl border border-purple-100 text-[11px] text-slate-700">
+                                <strong>Contoh:</strong> Mengenali pola kemacetan lalu lintas setiap pukul 07.00 pagi sehingga berangkat lebih awal, atau menebak kelanjutan deret angka.
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+                            <div class="font-extrabold text-amber-900 text-xs uppercase tracking-wider mb-1.5">3. Abstraksi (Abstraction)</div>
+                            <p class="text-xs text-slate-600 mb-2">Fokus pada informasi penting yang relevan dan mengabaikan detail yang tidak diperlukan.</p>
+                            <div class="bg-white p-2.5 rounded-xl border border-amber-100 text-[11px] text-slate-700">
+                                <strong>Contoh:</strong> Denah lokasi sekolah hanya menampilkan nama jalan utama dan posisi gerbang tanpa menggambar warna cat rumah warga.
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                            <div class="font-extrabold text-emerald-900 text-xs uppercase tracking-wider mb-1.5">4. Algoritma (Algorithm)</div>
+                            <p class="text-xs text-slate-600 mb-2">Menyusun langkah-langkah penyelesaian secara berurutan, logis, dan jelas dari awal sampai selesai.</p>
+                            <div class="bg-white p-2.5 rounded-xl border border-emerald-100 text-[11px] text-slate-700">
+                                <strong>Contoh:</strong> Resep langkah memasak mie instan atau urutan instruksi kode pada program Scratch.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAB 2: STRUKTUR ALGORITMA & FLOWCHART -->
+            <article data-bab="bab2" class="materi-card bg-white rounded-3xl border border-amber-200/90 card-elevated overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-50 via-yellow-50/70 to-white px-5 sm:px-7 py-4 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-amber-500 text-white font-mono font-extrabold flex items-center justify-center shadow-sm">02</span>
+                        <div>
+                            <h3 class="font-extrabold text-base sm:text-lg text-slate-900">Struktur Algoritma & Diagram Alir (Flowchart)</h3>
+                            <p class="text-xs text-slate-500">Pemetaan Kisi-Kisi: PG No. 6–10 • Menjodohkan No. 29–30 • Uraian No. 37</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">Control & Flowchart</span>
+                </div>
+                <div class="p-5 sm:p-7 space-y-5 text-sm text-slate-700">
+                    <!-- 3 Struktur Algoritma -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-1">1. Runtunan (Sequence)</h4>
+                            <p class="text-xs text-slate-600">Instruksi dijalankan satu per satu secara berurutan dari baris pertama hingga terakhir tanpa melompat. Urutan langkah sangat menentukan hasil akhir.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+                            <h4 class="font-extrabold text-amber-900 text-xs uppercase tracking-wider mb-1">2. Percabangan / Kondisi (Selection)</h4>
+                            <p class="text-xs text-slate-600">Pengambilan keputusan berdasarkan syarat/kondisi tertentu (<code>If - Then - Else</code>). Jika syarat <strong>True (Benar)</strong> jalankan aksi A, jika <strong>False (Salah)</strong> jalankan aksi B.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+                            <h4 class="font-extrabold text-sky-900 text-xs uppercase tracking-wider mb-1">3. Perulangan (Looping / Iteration)</h4>
+                            <p class="text-xs text-slate-600">Mengulang sekumpulan instruksi berkali-kali secara efisien agar kode tidak ditulis berulang-ulang (contoh di Scratch: <code>repeat 10</code>, <code>forever</code>, <code>repeat until</code>).</p>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Simbol Flowchart Standar -->
+                    <div class="overflow-x-auto rounded-2xl border border-amber-200">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-amber-50 text-amber-950 font-extrabold uppercase">
+                                <tr>
+                                    <th class="p-3 border-b border-amber-200 w-28 text-center">Simbol</th>
+                                    <th class="p-3 border-b border-amber-200">Nama Simbol</th>
+                                    <th class="p-3 border-b border-amber-200">Fungsi dalam Flowchart</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                <tr>
+                                    <td class="p-3 text-center">
+                                        <div class="inline-block w-16 h-6 rounded-full bg-sky-100 border-2 border-sky-500"></div>
+                                    </td>
+                                    <td class="p-3 font-bold text-slate-900">Terminator</td>
+                                    <td class="p-3">Menandai titik <strong>Mulai (Start)</strong> atau <strong>Selesai (End)</strong> sebuah program/algoritma.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-center">
+                                        <div class="inline-block w-16 h-6 bg-indigo-100 border-2 border-indigo-500 skew-x-[-16deg]"></div>
+                                    </td>
+                                    <td class="p-3 font-bold text-slate-900">Input / Output (Jajar Genjang)</td>
+                                    <td class="p-3">Menunjukkan proses memasukkan data (<em>Input</em>, misal: baca nilai) atau menampilkan hasil (<em>Output</em>, misal: cetak "Lulus").</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-center">
+                                        <div class="inline-block w-16 h-6 bg-emerald-100 border-2 border-emerald-500 rounded"></div>
+                                    </td>
+                                    <td class="p-3 font-bold text-slate-900">Process (Persegi Panjang)</td>
+                                    <td class="p-3">Menyatakan kegiatan pengolahan data atau perhitungan rumus (misal: <code>Rata = (A + B) / 2</code>).</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-center">
+                                        <div class="inline-block w-7 h-7 bg-amber-100 border-2 border-amber-500 rotate-45 my-1"></div>
+                                    </td>
+                                    <td class="p-3 font-bold text-slate-900">Decision (Belah Ketupat)</td>
+                                    <td class="p-3">Menyatakan percabangan kondisi/pertanyaan logika yang menghasilkan dua jalur keluar: <strong>Ya (True)</strong> atau <strong>Tidak (False)</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-center font-mono font-extrabold text-slate-700 text-base">→ ↓</td>
+                                    <td class="p-3 font-bold text-slate-900">Flowline (Garis Alir)</td>
+                                    <td class="p-3">Menunjukkan arah urutan aliran langkah proses dari satu simbol ke simbol berikutnya.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAB 3: PENGELOLAAN DATA DALAM KEHIDUPAN SEHARI-HARI -->
+            <article data-bab="bab3" class="materi-card bg-white rounded-3xl border border-purple-200/90 card-elevated overflow-hidden">
+                <div class="bg-gradient-to-r from-purple-50 via-indigo-50/70 to-white px-5 sm:px-7 py-4 border-b border-purple-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-purple-600 text-white font-mono font-extrabold flex items-center justify-center shadow-sm">03</span>
+                        <div>
+                            <h3 class="font-extrabold text-base sm:text-lg text-slate-900">Pentingnya Pengelolaan Data dalam Kehidupan</h3>
+                            <p class="text-xs text-slate-500">Pemetaan Kisi-Kisi: PG No. 11–13 • Menjodohkan No. 31 • Uraian No. 38</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-bold">Data & Bahan Bakar AI</span>
+                </div>
+                <div class="p-5 sm:p-7 space-y-4 text-sm text-slate-700">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-purple-50/50 border border-purple-200 space-y-2 text-xs">
+                            <h4 class="font-extrabold text-purple-950 text-sm">Tahapan Pengelolaan Data Sistematis</h4>
+                            <ol class="list-decimal list-inside space-y-1.5 text-slate-700">
+                                <li><strong>Pengumpulan Data:</strong> Mencatat fakta/angka melalui survei, sensor, atau observasi.</li>
+                                <li><strong>Pembersihan & Validasi:</strong> Memastikan data akurat, lengkap, dan tidak ganda.</li>
+                                <li><strong>Pengelompokan & Pengurutan (Sorting):</strong> Mengatur data berdasarkan kategori atau urutan tertentu agar cepat dicari.</li>
+                                <li><strong>Penyajian & Analisis:</strong> Mengubah data menjadi tabel, grafik, atau ringkasan untuk dasar pengambilan keputusan tepat.</li>
+                            </ol>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+                            <h4 class="font-extrabold text-slate-900 text-sm">Manfaat Pengelolaan Data di Berbagai Bidang</h4>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li><strong>🏫 Bidang Pendidikan:</strong> Rekap presensi, nilai rapor siswa, serta menentukan siswa yang membutuhkan bimbingan belajar.</li>
+                                <li><strong>🏥 Bidang Kesehatan:</strong> Rekam medis pasien digital membantu dokter mengetahui riwayat alergi obat dengan cepat.</li>
+                                <li><strong>🚦 Bidang Transportasi & AI:</strong> Aplikasi navigasi (Google Maps) mengolah data kecepatan kendaraan secara <em>real-time</em> untuk memprediksi kemacetan dan menyarankan rute tercepat.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAB 4: PENGGUNAAN BLOK OPERATOR DALAM KODING BERBASIS BLOK -->
+            <article data-bab="bab4" class="materi-card bg-white rounded-3xl border border-emerald-200/90 card-elevated overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-50 via-green-50/70 to-white px-5 sm:px-7 py-4 border-b border-emerald-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-[#59C059] text-white font-mono font-extrabold flex items-center justify-center shadow-sm">04</span>
+                        <div>
+                            <h3 class="font-extrabold text-base sm:text-lg text-slate-900">Penggunaan Blok Operator (Scratch)</h3>
+                            <p class="text-xs text-slate-500">Pemetaan Kisi-Kisi: PG No. 14–20 • Menjodohkan No. 32–33 • Uraian No. 39</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">Blok Hijau • Reporter & Boolean</span>
+                </div>
+                <div class="p-5 sm:p-7 space-y-4 text-sm text-slate-700">
+                    <p class="text-xs sm:text-sm">
+                        Dalam koding berbasis blok (seperti <strong>Scratch</strong>), kategori <strong>Operators</strong> berwarna <strong>hijau cerah</strong> dan terbagi menjadi dua bentuk utama:
+                        <strong>(1) Blok Oval/Kapsul (Reporter)</strong> yang menghasilkan nilai angka atau teks, dan <strong>(2) Blok Heksagonal/Segi Enam (Boolean)</strong> yang menghasilkan nilai logika <code>True</code> (Benar) atau <code>False</code> (Salah).
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+                        <!-- Aritmatika -->
+                        <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
+                            <span class="font-extrabold text-emerald-950 block">1. Operator Aritmatika (Perhitungan)</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="scratch-pill"><span class="scratch-input">a</span> + <span class="scratch-input">b</span></span>
+                                <span class="scratch-pill"><span class="scratch-input">a</span> - <span class="scratch-input">b</span></span>
+                                <span class="scratch-pill"><span class="scratch-input">a</span> * <span class="scratch-input">b</span></span>
+                                <span class="scratch-pill"><span class="scratch-input">a</span> / <span class="scratch-input">b</span></span>
+                            </div>
+                            <p class="text-slate-600">Melakukan penjumlahan (<code>+</code>), pengurangan (<code>-</code>), perkalian (<code>*</code>), dan pembagian (<code>/</code>).</p>
+                        </div>
+
+                        <!-- Perbandingan -->
+                        <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
+                            <span class="font-extrabold text-emerald-950 block">2. Operator Perbandingan (Boolean)</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="scratch-hex"><span class="scratch-input">x</span> &lt; <span class="scratch-input">50</span></span>
+                                <span class="scratch-hex"><span class="scratch-input">x</span> = <span class="scratch-input">50</span></span>
+                                <span class="scratch-hex"><span class="scratch-input">x</span> &gt; <span class="scratch-input">50</span></span>
+                            </div>
+                            <p class="text-slate-600">Membandingkan dua nilai: lebih kecil (<code>&lt;</code>), sama dengan (<code>=</code>), dan lebih besar (<code>&gt;</code>). Menghasilkan <em>True/False</em>.</p>
+                        </div>
+
+                        <!-- Logika -->
+                        <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
+                            <span class="font-extrabold text-emerald-950 block">3. Operator Logika (Boolean)</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="scratch-hex">[ ] dan [ ]</span>
+                                <span class="scratch-hex">[ ] atau [ ]</span>
+                                <span class="scratch-hex">bukan [ ]</span>
+                            </div>
+                            <p class="text-slate-600">
+                                • <code>dan (and)</code>: True jika <strong>keduanya</strong> True.<br>
+                                • <code>atau (or)</code>: True jika <strong>minimal satu</strong> True.<br>
+                                • <code>bukan (not)</code>: Membalik nilai logika.
+                            </p>
+                        </div>
+
+                        <!-- Join & Teks -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="font-extrabold text-slate-900 block">4. Operator Teks (String)</span>
+                            <div>
+                                <span class="scratch-pill">gabung <span class="scratch-input">Halo </span> <span class="scratch-input">Budi</span></span>
+                            </div>
+                            <p class="text-slate-600">Menggabungkan dua teks/variabel (<code>join</code>). Ada juga <code>huruf ke-1 dari [teks]</code> dan <code>panjang dari [teks]</code>.</p>
+                        </div>
+
+                        <!-- Pick Random -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="font-extrabold text-slate-900 block">5. Bilangan Acak (Pick Random)</span>
+                            <div>
+                                <span class="scratch-pill">pilih acak <span class="scratch-input">1</span> sampai <span class="scratch-input">6</span></span>
+                            </div>
+                            <p class="text-slate-600">Menghasilkan angka acak dalam rentang tertentu (termasuk batas bawah dan batas atasnya), cocok untuk simulasi dadu.</p>
+                        </div>
+
+                        <!-- Mod & Round -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="font-extrabold text-slate-900 block">6. Modulus (Sisa Bagi) & Pembulatan</span>
+                            <div>
+                                <span class="scratch-pill"><span class="scratch-input">10</span> mod <span class="scratch-input">3</span></span>
+                            </div>
+                            <p class="text-slate-600"><code>mod</code> menghitung <strong>sisa pembagian</strong> (contoh: <code>10 mod 3 = 1</code>; <code>8 mod 2 = 0</code> untuk cek bilangan genap).</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAB 5: MY BLOCKS DALAM KODING BERBASIS BLOK -->
+            <article data-bab="bab5" class="materi-card bg-white rounded-3xl border border-pink-200/90 card-elevated overflow-hidden">
+                <div class="bg-gradient-to-r from-pink-50 via-rose-50/70 to-white px-5 sm:px-7 py-4 border-b border-pink-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-[#FF6680] text-white font-mono font-extrabold flex items-center justify-center shadow-sm">05</span>
+                        <div>
+                            <h3 class="font-extrabold text-base sm:text-lg text-slate-900">My Blocks (Prosedur / Fungsi Buatan Sendiri)</h3>
+                            <p class="text-xs text-slate-500">Pemetaan Kisi-Kisi: PG No. 21–25 • Menjodohkan No. 34–35 • Uraian No. 40</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-xs font-bold">Blok Pink • Modularitas</span>
+                </div>
+                <div class="p-5 sm:p-7 space-y-4 text-sm text-slate-700">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-pink-50/50 border border-pink-200 space-y-2.5 text-xs">
+                            <h4 class="font-extrabold text-pink-950 text-sm">Konsep & Cara Kerja My Blocks</h4>
+                            <p><strong>My Blocks</strong> (berwarna <strong>pink/magenta</strong>) adalah fitur untuk membuat blok perintah baru buatan sendiri yang membungkus sekumpulan blok kode kompleks atau berulang menjadi satu blok ringkas.</p>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li><strong>Blok Define (Definisi):</strong> Blok topi berwarna pink tempat kita menyusun rincian perintah yang akan dijalankan ketika <em>My Block</em> dipanggil.</li>
+                                <li><strong>Input / Parameter (Number, Text, Boolean):</strong> Variabel masukan pada <em>My Blocks</em> agar satu prosedur bisa dipakai untuk ukuran atau nilai yang berbeda (misal: <code>Gambar_Persegi (sisi)</code>).</li>
+                            </ul>
+                            <div class="pt-1">
+                                <span class="scratch-myblock">🧩 Gambar_Persegi <span class="scratch-input">100</span></span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+                            <h4 class="font-extrabold text-slate-900 text-sm">Manfaat Utama Menggunakan My Blocks</h4>
+                            <div class="space-y-2">
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <strong class="text-pink-700">1. Reusability (Dapat Digunakan Ulang):</strong> Kode yang sering dipakai (seperti animasi melompat atau reset skor) cukup dibuat 1 kali dan dipanggil berkali-kali.
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <strong class="text-sky-700">2. Program Lebih Rapi & Terstruktur (Modular):</strong> Skrip utama menjadi pendek, bersih, dan mudah dibaca alurnya.
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <strong class="text-emerald-700">3. Mempermudah Perbaikan (Debugging):</strong> Jika terjadi kesalahan pada gerakan tertentu, cukup perbaiki di dalam satu blok <code>Define</code> tanpa mengubah puluhan tempat.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CTA Banner ke Simulasi & Soal -->
+            <div class="bg-gradient-to-r from-sky-500 via-purple-600 to-pink-500 rounded-3xl p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+                <div>
+                    <h4 class="font-extrabold text-lg sm:text-xl">Yuk Uji Logika Blok & Kerjakan 40 Soal Prediksi!</h4>
+                    <p class="text-xs sm:text-sm text-white/90">Coba dulu Simulator Blok Operator & Flowchart, lalu kerjakan latihan soal ASAS lengkap dengan pembahasannya.</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 shrink-0">
+                    <button onclick="switchTab('simulasi')" class="px-4 py-2.5 rounded-2xl bg-white text-purple-700 hover:bg-purple-50 font-extrabold text-xs sm:text-sm shadow transition">
+                        Coba Simulasi Blok
+                    </button>
+                    <button onclick="switchTab('soal')" class="px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs sm:text-sm shadow transition">
+                        Mulai 40 Soal →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: SIMULASI INTERAKTIF BLOK OPERATOR & FLOWCHART            -->
+        <!-- =============================================================== -->
+        <div id="view-simulasi" class="hidden space-y-6">
+            
+            <!-- Lab 1: Sandbox Blok Operator Scratch -->
+            <div class="bg-white rounded-3xl border-2 border-emerald-200 p-5 sm:p-7 card-elevated space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Mini Lab 1 • Blok Operator (Scratch)</span>
+                        <h3 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1.5">Uji Coba Blok Operator Aritmatika, Perbandingan & Logika</h3>
+                    </div>
+                    <p class="text-xs text-slate-500">Ubah nilai variabel A dan B di bawah untuk melihat keluaran blok hijau secara real-time!</p>
+                </div>
+
+                <!-- Input Nilai Variabel -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-orange-200">
+                        <span class="px-3 py-1 rounded-full bg-orange-500 text-white font-bold text-xs">Variabel A</span>
+                        <input type="number" id="lab-val-a" value="15" oninput="runOperatorLab()"
+                               class="w-24 text-center font-mono font-extrabold text-base border-2 border-orange-300 rounded-xl py-1 text-slate-900 focus:outline-none">
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-orange-200">
+                        <span class="px-3 py-1 rounded-full bg-orange-500 text-white font-bold text-xs">Variabel B</span>
+                        <input type="number" id="lab-val-b" value="4" oninput="runOperatorLab()"
+                               class="w-24 text-center font-mono font-extrabold text-base border-2 border-orange-300 rounded-xl py-1 text-slate-900 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Output Blok-Blok Operator -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 flex items-center justify-between gap-2">
+                        <span class="scratch-pill"><span class="scratch-input" id="disp-a1">15</span> + <span class="scratch-input" id="disp-b1">4</span></span>
+                        <span class="font-mono font-extrabold text-base text-emerald-800 bg-white px-3 py-1 rounded-xl border border-emerald-200" id="res-add">19</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 flex items-center justify-between gap-2">
+                        <span class="scratch-pill"><span class="scratch-input" id="disp-a2">15</span> mod <span class="scratch-input" id="disp-b2">4</span></span>
+                        <span class="font-mono font-extrabold text-base text-emerald-800 bg-white px-3 py-1 rounded-xl border border-emerald-200" id="res-mod">3</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 flex items-center justify-between gap-2">
+                        <span class="scratch-hex"><span class="scratch-input" id="disp-a3">15</span> &gt; <span class="scratch-input">10</span> dan <span class="scratch-input" id="disp-b3">4</span> = <span class="scratch-input">4</span></span>
+                        <span class="font-mono font-extrabold text-sm px-3 py-1 rounded-xl border" id="res-and">TRUE</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 flex items-center justify-between gap-2">
+                        <span class="scratch-hex">bukan ( <span class="scratch-input" id="disp-a4">15</span> &lt; <span class="scratch-input" id="disp-b4">4</span> )</span>
+                        <span class="font-mono font-extrabold text-sm px-3 py-1 rounded-xl border" id="res-not">TRUE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab 2: Kuis Cepat Simbol Flowchart -->
+            <div class="bg-white rounded-3xl border-2 border-amber-200 p-5 sm:p-7 card-elevated space-y-4">
+                <div class="border-b border-amber-100 pb-3">
+                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">Mini Lab 2 • Tebak Simbol Flowchart</span>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1.5">Klik Simbol Flowchart untuk Melihat Perannya</h3>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <button onclick="showFlowInfo('Terminator', 'Digunakan di bagian paling atas (Mulai / Start) dan paling bawah (Selesai / End) diagram alir.')"
+                            class="p-4 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex flex-col items-center gap-2 transition">
+                        <div class="w-20 h-8 rounded-full bg-sky-200 border-2 border-sky-600"></div>
+                        <span class="text-xs font-extrabold text-sky-900">Terminator</span>
+                    </button>
+                    <button onclick="showFlowInfo('Input / Output (Jajar Genjang)', 'Digunakan saat program meminta masukan dari pengguna (Input Nilai) atau mencetak keluaran ke layar (Tampilkan Skor).')"
+                            class="p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 flex flex-col items-center gap-2 transition">
+                        <div class="w-20 h-8 bg-indigo-200 border-2 border-indigo-600 skew-x-[-15deg]"></div>
+                        <span class="text-xs font-extrabold text-indigo-900">Input / Output</span>
+                    </button>
+                    <button onclick="showFlowInfo('Process (Persegi Panjang)', 'Digunakan untuk menuliskan langkah pengolahan data atau rumus aritmatika, misalnya: Total = Harga * Jumlah.')"
+                            class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex flex-col items-center gap-2 transition">
+                        <div class="w-20 h-8 bg-emerald-200 border-2 border-emerald-600 rounded-md"></div>
+                        <span class="text-xs font-extrabold text-emerald-900">Process</span>
+                    </button>
+                    <button onclick="showFlowInfo('Decision (Belah Ketupat)', 'Digunakan untuk percabangan logika (If-Then-Else) yang memiliki dua arah panah keluar: Ya (True) dan Tidak (False).')"
+                            class="p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 flex flex-col items-center gap-2 transition">
+                        <div class="w-8 h-8 bg-amber-200 border-2 border-amber-600 rotate-45"></div>
+                        <span class="text-xs font-extrabold text-amber-900 mt-1">Decision</span>
+                    </button>
+                </div>
+                <div id="flow-info-box" class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-950 font-medium">
+                    👆 Klik salah satu simbol di atas untuk melihat penjelasan fungsi dan contoh penggunaannya!
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: PREDIKSI SOAL ASAS KKA (40 SOAL SESUAI KISI-KISI)        -->
+        <!-- =============================================================== -->
+        <div id="view-soal" class="hidden space-y-6">
+            
+            <!-- Sticky Control Bar -->
+            <div class="bg-white rounded-3xl border border-sky-200/90 p-4 sm:p-5 card-elevated sticky top-[66px] z-30">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <!-- Filter Bentuk Soal -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="filterSoal('all')" id="f-soal-all" class="soal-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition">
+                            Semua (40 Soal)
+                        </button>
+                        <button onclick="filterSoal('pg')" id="f-soal-pg" class="soal-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-50 text-sky-900 hover:bg-sky-100 transition">
+                            Pilihan Ganda (1–25)
+                        </button>
+                        <button onclick="filterSoal('jodoh')" id="f-soal-jodoh" class="soal-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 hover:bg-purple-100 transition">
+                            Menjodohkan (26–35)
+                        </button>
+                        <button onclick="filterSoal('uraian')" id="f-soal-uraian" class="soal-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-pink-50 text-pink-900 hover:bg-pink-100 transition">
+                            Uraian (36–40)
+                        </button>
+                    </div>
+
+                    <!-- Skor & Tombol Koreksi -->
+                    <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                        <div class="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 text-xs">
+                            <span class="text-slate-500 font-medium">Terjawab:</span>
+                            <span id="prog-text" class="font-mono font-extrabold text-purple-700">0/35</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-200 text-xs">
+                            <span class="text-slate-600 font-medium">Skor Objektif:</span>
+                            <span id="score-text" class="font-mono font-extrabold text-sky-700">0/35</span>
+                        </div>
+                        <button onclick="checkAllAnswers()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Periksa Jawaban & Hitung Skor</span>
+                        </button>
+                        <button onclick="resetQuiz()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Banner Hasil Evaluasi -->
+                <div id="eval-banner" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-sky-50 to-pink-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                        <p id="eval-title" class="font-extrabold text-sm sm:text-base text-slate-900">Hasil Simulasi ASAS KKA</p>
+                        <p id="eval-desc" class="text-xs text-slate-600 mt-0.5">Pembahasan lengkap telah ditampilkan di bawah setiap soal.</p>
+                    </div>
+                    <span id="eval-badge" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-mono font-extrabold text-xs shrink-0">Nilai: 100</span>
+                </div>
+            </div>
+
+            <!-- BAGIAN A: PILIHAN GANDA (NOMOR 1 - 25) -->
+            <section id="sec-pg" class="space-y-4">
+                <div class="flex items-center gap-2 px-1">
+                    <span class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">BAGIAN A • PILIHAN GANDA (NO. 1–25)</span>
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">Pilihlah satu jawaban (A, B, C, atau D) yang paling tepat!</h3>
+                </div>
+                <div id="pg-list" class="space-y-4"></div>
+            </section>
+
+            <!-- BAGIAN B: MENJODOHKAN (NOMOR 26 - 35) -->
+            <section id="sec-jodoh" class="space-y-4 pt-4">
+                <div class="flex items-center gap-2 px-1">
+                    <span class="px-3 py-1 rounded-full bg-purple-600 text-white text-xs font-extrabold">BAGIAN B • MENJODOHKAN (NO. 26–35)</span>
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">Pasangkan pernyataan di sebelah kiri dengan pasangan jawaban yang tepat di sebelah kanan!</h3>
+                </div>
+                <div id="jodoh-list" class="bg-white rounded-3xl border border-purple-200/80 p-5 sm:p-7 card-elevated space-y-3.5"></div>
+            </section>
+
+            <!-- BAGIAN C: URAIAN (NOMOR 36 - 40) -->
+            <section id="sec-uraian" class="space-y-4 pt-4">
+                <div class="flex items-center gap-2 px-1">
+                    <span class="px-3 py-1 rounded-full bg-[#FF6680] text-white text-xs font-extrabold">BAGIAN C • URAIAN HOTS (NO. 36–40)</span>
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">Tuliskan jawaban analisis dan rancangan algoritmamu pada kolom yang tersedia!</h3>
+                </div>
+                <div id="uraian-list" class="space-y-4"></div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FLOATING SUPPORT BUTTON -->
+    <div class="fixed bottom-4 right-4 z-40">
+        <a href="https://sociabuzz.com/nipp21" target="_blank" rel="noopener noreferrer"
+           class="group flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur border-2 border-amber-400 text-slate-800 font-bold text-xs shadow-lg hover:bg-amber-50 hover:scale-105 transition-all">
+            <span class="text-base group-hover:scale-125 transition-transform">❤️</span>
+            <span>Dukung Kreator</span>
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-sky-200/80 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <div class="flex items-center justify-center sm:justify-start gap-2 font-extrabold text-slate-800">
+                    <span class="text-pink-500">🧩</span> Sinau KKA Kelas VII — SMP
+                </div>
+                <p class="text-xs text-slate-500 mt-1">Disusun sesuai Kisi-Kisi ASAS Gasal Koding dan Kecerdasan Artifisial TP 2026/2027. Semoga sukses ujiannya besok!</p>
+            </div>
+            <a href="https://sociabuzz.com/nipp21" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300 transition">
+                <span>☕ Traktir Kopi / Dukung</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- TOAST MESSAGE -->
+    <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 border border-pink-400/50">
+            <span class="text-amber-400 text-base">🧩</span>
+            <span id="toast-msg">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT DATA 40 SOAL (DIPETAKAN PERSIS KE NOMOR KISI-KISI)       -->
+    <!-- =================================================================== -->
+    <script>
+        // BAGIAN A: 25 SOAL PILIHAN GANDA (NO 1 - 25 SESUAI PEMETAAN KISI-KISI)
+        // 1-2: Konsep berpikir komputasional & penerapannya
+        // 3-5: Dekomposisi, pengenalan pola, abstraksi, algoritma dalam kehidupan sehari-hari
+        // 6-8: Struktur algoritma (percabangan, perulangan, kondisi)
+        // 9-10: Flowchart sederhana
+        // 11-13: Pentingnya pengelolaan data
+        // 14-17: Identifikasi fungsi & cara kerja macam-macam blok Operator
+        // 18-20: Penggunaan blok Operator untuk perhitungan & pengambilan keputusan
+        // 21-23: Menyusun My Blocks untuk menyederhanakan program kompleks/berulang
+        // 24-25: Peran My Blocks dalam meningkatkan struktur & efisiensi program
+        const pgData = [
+            {
+                no: 1,
+                topik: "Berpikir Komputasional • No. 1",
+                tanya: "Tujuan utama menerapkan konsep <strong>Berpikir Komputasional (Computational Thinking)</strong> dalam menyelesaikan suatu permasalahan adalah ....",
+                opsi: [
+                    "Menghafal semua bahasa pemrograman tingkat tinggi agar bisa merakit komputer",
+                    "Merumuskan dan menyelesaikan masalah secara sistematis, logis, dan efisien",
+                    "Menggantikan seluruh peran manusia dalam mengambil keputusan sehari-hari",
+                    "Memperbanyak langkah kerja agar masalah terlihat lebih rumit dan detail"
+                ],
+                kunci: 1,
+                bahas: "Berpikir komputasional melatih kita memecahkan masalah secara sistematis, logis, terstruktur, dan efisien baik dengan maupun tanpa bantuan komputer."
+            },
+            {
+                no: 2,
+                topik: "Berpikir Komputasional • No. 2",
+                tanya: "Seorang siswa terlambat bangun pagi dan harus tiba di sekolah dalam waktu 20 menit. Ia menyusun prioritas kegiatan: mandi cepat 5 menit, memakai seragam 4 menit, memasukkan buku sesuai jadwal 3 menit, dan sarapan roti sambil menunggu jemputan. Sikap siswa tersebut menunjukkan penerapan berpikir komputasional karena ....",
+                opsi: [
+                    "Menyelesaikan masalah secara acak tanpa perencanaan waktu",
+                    "Menganalisis situasi dan menyusun solusi terstruktur secara efisien",
+                    "Mengabaikan seluruh aturan sekolah demi mengejar waktu",
+                    "Menyerahkan seluruh masalah kepada orang lain"
+                ],
+                kunci: 1,
+                bahas: "Menyusun langkah prioritas berdasarkan keterbatasan waktu merupakan penerapan nyata berpikir komputasional secara sistematis dan efisien."
+            },
+            {
+                no: 3,
+                topik: "4 Pilar BK (Dekomposisi) • No. 3",
+                tanya: "Panitia classmeeting OSIS memecah persiapan turnamen futsal menjadi beberapa bagian kecil: pendataan tim peserta, penyusunan jadwal pertandingan, penyiapan lapangan & wasit, serta penyediaan piala. Pilar berpikir komputasional yang diterapkan adalah ....",
+                opsi: ["Abstraksi", "Algoritma", "Dekomposisi", "Pengenalan Pola"],
+                kunci: 2,
+                bahas: "<strong>Dekomposisi</strong> adalah memecah masalah besar/kompleks menjadi sub-bagian yang lebih kecil agar lebih mudah dikelola dan dikerjakan."
+            },
+            {
+                no: 4,
+                topik: "4 Pilar BK (Pengenalan Pola) • No. 4",
+                tanya: "Perhatikan barisan kode simbol berikut: <code class='font-mono bg-slate-100 px-1.5 py-0.5 rounded'>▲, ■, ●, ▲, ■, ●, ▲, ...</code>. Dengan menggunakan kemampuan <strong>pengenalan pola</strong>, dua simbol berikutnya yang tepat adalah ....",
+                opsi: ["● dan ▲", "■ dan ●", "▲ dan ■", "■ dan ▲"],
+                kunci: 1,
+                bahas: "Pola berulang setiap 3 simbol: segitiga (▲), persegi (■), lingkaran (●). Setelah ▲ maka dua simbol berikutnya adalah <strong>■ dan ●</strong>."
+            },
+            {
+                no: 5,
+                topik: "4 Pilar BK (Abstraksi) • No. 5",
+                tanya: "Ketika membuat peta jalur evakuasi bencana di gedung sekolah, desainer hanya menggambar garis panah arah pintu keluar, tangga darurat, dan titik kumpul, serta menghilangkan detail hiasan dinding atau letak pot bunga. Teknik ini disebut ....",
+                opsi: ["Dekomposisi", "Pengenalan Pola", "Abstraksi", "Debugging"],
+                kunci: 2,
+                bahas: "<strong>Abstraksi</strong> adalah menyaring informasi penting yang relevan dengan tujuan dan mengabaikan detail yang tidak diperlukan."
+            },
+            {
+                no: 6,
+                topik: "Struktur Algoritma • No. 6",
+                tanya: "Dalam sebuah game edukasi, karakter pemain akan mendapatkan bonus nyawa <strong>jika</strong> berhasil mengumpulkan 50 koin, dan <strong>jika tidak</strong> maka permainan berlanjut seperti biasa. Struktur algoritma yang digunakan adalah ....",
+                opsi: ["Runtunan (Sequence)", "Percabangan (Selection / If-Else)", "Perulangan Tak Terbatas (Forever)", "Variabel Global"],
+                kunci: 1,
+                bahas: "Pengambilan keputusan yang bergantung pada terpenuhi atau tidaknya suatu syarat (<em>If - Then - Else</em>) disebut <strong>Percabangan (Selection)</strong>."
+            },
+            {
+                no: 7,
+                topik: "Struktur Algoritma • No. 7",
+                tanya: "Perhatikan susunan blok koding berikut: <code class='font-mono bg-amber-50 border border-amber-200 px-2 py-0.5 rounded text-amber-900'>ulangi 4 kali [ gerak 100 langkah → putar kanan 90 derajat ]</code>. Bentuk bangun datar yang akan tergambar oleh karakter (sprite) setelah menjalankan perulangan tersebut adalah ....",
+                opsi: ["Segitiga sama sisi", "Persegi", "Lingkaran penuh", "Garis lurus"],
+                kunci: 1,
+                bahas: "Bergerak 100 langkah lalu berbelok 90 derajat sebanyak 4 kali akan membentuk 4 sisi sama panjang dan 4 sudut siku-siku, yaitu bangun <strong>Persegi</strong>."
+            },
+            {
+                no: 8,
+                topik: "Struktur Algoritma • No. 8",
+                tanya: "Perbedaan utama antara blok perulangan <code>repeat (10)</code> dan <code>forever</code> pada koding berbasis blok adalah ....",
+                opsi: [
+                    "repeat (10) berjalan terus tanpa henti, sedangkan forever berhenti setelah 10 kali",
+                    "repeat (10) mengulang perintah sebanyak 10 kali lalu berhenti, sedangkan forever mengulang terus selama program aktif",
+                    "repeat (10) hanya untuk suara, sedangkan forever hanya untuk gerakan",
+                    "Keduanya tidak memiliki perbedaan fungsi sama sekali"
+                ],
+                kunci: 1,
+                bahas: "<code>repeat (10)</code> merupakan perulangan terhitung (berhenti setelah 10 putaran), sedangkan <code>forever</code> adalah perulangan tak terbatas selama program berjalan."
+            },
+            {
+                no: 9,
+                topik: "Flowchart Sederhana • No. 9",
+                tanya: "Dalam pembuatan <strong>Flowchart (Diagram Alir)</strong>, simbol berbentuk <strong>belah ketupat (diamond)</strong> digunakan untuk menggambarkan langkah ....",
+                opsi: [
+                    "Memulai dan mengakhiri algoritma",
+                    "Memasukkan nilai data dari keyboard",
+                    "Pengambilan keputusan/kondisi yang memiliki cabang Ya dan Tidak",
+                    "Menghitung rumus perkalian"
+                ],
+                kunci: 2,
+                bahas: "Simbol belah ketupat (<em>Decision</em>) berfungsi menguji kondisi logika dengan dua jalur keluar: Ya (<em>True</em>) dan Tidak (<em>False</em>)."
+            },
+            {
+                no: 10,
+                topik: "Flowchart Sederhana • No. 10",
+                tanya: "Urutan simbol flowchart yang paling tepat untuk program sederhana menghitung luas persegi panjang adalah ....",
+                opsi: [
+                    "Terminator (Mulai) → Input (Panjang, Lebar) → Process (Luas = P × L) → Output (Tampilkan Luas) → Terminator (Selesai)",
+                    "Decision → Input (Panjang, Lebar) → Terminator (Mulai) → Output (Luas)",
+                    "Process (Luas = P × L) → Terminator (Mulai) → Input (Panjang, Lebar) → Selesai",
+                    "Input (Panjang, Lebar) → Decision → Process → Terminator (Mulai)"
+                ],
+                kunci: 0,
+                bahas: "Alur flowchart standar selalu diawali <strong>Terminator (Mulai)</strong> → <strong>Input data</strong> → <strong>Process perhitungan</strong> → <strong>Output hasil</strong> → <strong>Terminator (Selesai)</strong>."
+            },
+            {
+                no: 11,
+                topik: "Pengelolaan Data • No. 11",
+                tanya: "Perpustakaan sekolah mencatat data peminjaman buku setiap hari, mengelompokkannya berdasarkan kategori mata pelajaran, dan mengurutkannya dari buku yang paling sering dipinjam. Manfaat utama pengelolaan data tersebut bagi sekolah adalah ....",
+                opsi: [
+                    "Membantu pustakawan menentukan jenis buku baru yang perlu ditambah koleksinya",
+                    "Membuat rak buku menjadi lebih berat",
+                    "Menghapus daftar siswa yang rajin membaca",
+                    "Mengurangi jumlah pengunjung perpustakaan"
+                ],
+                kunci: 0,
+                bahas: "Data peminjaman yang dikelola dengan baik menjadi dasar pengambilan keputusan yang akurat, seperti menentukan pengadaan koleksi buku yang paling diminati siswa."
+            },
+            {
+                no: 12,
+                topik: "Pengelolaan Data • No. 12",
+                tanya: "Dalam pengembangan sistem <strong>Kecerdasan Artifisial (AI)</strong> seperti aplikasi pengenal wajah atau filter spam email, pengelolaan data yang bersih dan terstruktur sangat penting karena ....",
+                opsi: [
+                    "AI tidak membutuhkan data sama sekali untuk belajar",
+                    "Data berkualitas menjadi bahan pelatihan (training) agar AI dapat mengenali pola dan membuat prediksi secara akurat",
+                    "Data hanya digunakan sebagai hiasan tampilan layar",
+                    "Data membuat ukuran aplikasi menjadi nol byte"
+                ],
+                kunci: 1,
+                bahas: "Kecerdasan Artifisial belajar dari kumpulan data (<em>dataset</em>). Semakin rapi dan akurat data yang dikelola, semakin cerdas dan tepat hasil prediksi AI."
+            },
+            {
+                no: 13,
+                topik: "Pengelolaan Data • No. 13",
+                tanya: "Berikut ini yang merupakan urutan langkah pengelolaan data yang sistematis adalah ....",
+                opsi: [
+                    "Menyajikan grafik → Menghapus data → Mengumpulkan data",
+                    "Mengumpulkan data → Mengelompokkan & mengurutkan data → Menganalisis & menyajikan informasi",
+                    "Mengacak data → Menyimpan tanpa label → Menebak hasil",
+                    "Membuat kesimpulan → Baru mencari data di lapangan"
+                ],
+                kunci: 1,
+                bahas: "Pengelolaan data dilakukan secara runtut mulai dari pengumpulan, pembersihan/pengelompokan, pengurutan, hingga analisis dan penyajian informasi."
+            },
+            {
+                no: 14,
+                topik: "Blok Operator • No. 14",
+                tanya: "Pada aplikasi koding berbasis blok seperti Scratch, blok-blok kategori <strong>Operators</strong> ditandai dengan warna hijau dan memiliki dua bentuk utama, yaitu bentuk oval (kapsul) dan bentuk heksagonal (segi enam). Fungsi blok Operator berbentuk <strong>heksagonal</strong> adalah ....",
+                opsi: [
+                    "Menghasilkan nilai logika Boolean (True/Benar atau False/Salah)",
+                    "Mengubah kostum karakter secara otomatis",
+                    "Memutar musik latar belakang game",
+                    "Menghapus seluruh variabel yang ada"
+                ],
+                kunci: 0,
+                bahas: "Blok Operator berbentuk heksagonal (segi enam) merupakan blok <strong>Boolean</strong> yang menghasilkan nilai <code>True</code> atau <code>False</code> untuk dipasang di dalam blok kondisi seperti <code>if</code>."
+            },
+            {
+                no: 15,
+                topik: "Blok Operator • No. 15",
+                tanya: "Perhatikan blok operator berikut: <span class='scratch-pill'><span class='scratch-input'>17</span> mod <span class="scratch-input">5</span></span>. Nilai yang dihasilkan oleh blok tersebut adalah ....",
+                opsi: ["2", "3", "12", "22"],
+                kunci: 0,
+                bahas: "Operator <code>mod</code> (modulus) menghasilkan <strong>sisa pembagian</strong>. 17 dibagi 5 hasilnya 3 dengan sisa <strong>2</strong>."
+            },
+            {
+                no: 16,
+                topik: "Blok Operator • No. 16",
+                tanya: "Jika kita menyusun blok teks <span class='scratch-pill'>gabung <span class='scratch-input'>Selamat </span> <span class='scratch-input'>Pagi</span></span> pada blok <code>katakan (say)</code>, maka teks yang akan muncul di layar adalah ....",
+                opsi: ["Selamat", "Pagi", "Selamat Pagi", "11"],
+                kunci: 2,
+                bahas: "Blok <code>gabung (join)</code> menggabungkan dua potongan teks secara berurutan menjadi <strong>\"Selamat Pagi\"</strong>."
+            },
+            {
+                no: 17,
+                topik: "Blok Operator • No. 17",
+                tanya: "Untuk membuat simulasi lemparan dadu bermata 6 pada game ular tangga di Scratch, blok Operator yang paling tepat digunakan adalah ....",
+                opsi: [
+                    "pilih acak (pick random) 1 sampai 6",
+                    "pembulatan (round) 6",
+                    "6 mod 1",
+                    "panjang dari (length of) 6"
+                ],
+                kunci: 0,
+                bahas: "Blok <code>pilih acak (pick random) 1 sampai 6</code> menghasilkan bilangan bulat acak dari 1 hingga 6 layaknya mata dadu."
+            },
+            {
+                no: 18,
+                topik: "Penerapan Blok Operator • No. 18",
+                tanya: "Diketahui variabel <code>skor = 85</code> dan <code>nyawa = 0</code>. Perhatikan blok kondisi logika berikut:\n<div class='my-2'><span class='scratch-hex'><span class='scratch-input'>skor</span> &gt; <span class='scratch-input'>80</span> dan <span class='scratch-input'>nyawa</span> &gt; <span class='scratch-input'>0</span></span></div>\nNilai kebenaran yang dihasilkan oleh blok gabungan tersebut adalah ....",
+                opsi: [
+                    "True (Benar), karena skor lebih dari 80",
+                    "False (Salah), karena syarat kedua (nyawa > 0) bernilai Salah",
+                    "True (Benar), karena salah satu syarat terpenuhi",
+                    "Error karena tidak bisa membandingkan dua variabel"
+                ],
+                kunci: 1,
+                bahas: "Operator <code>dan (and)</code> hanya menghasilkan <strong>True</strong> jika <strong>kedua syarat</strong> bernilai True. Karena <code>nyawa > 0</code> (0 > 0) bernilai False, maka hasil akhirnya adalah <strong>False</strong>."
+            },
+            {
+                no: 19,
+                topik: "Penerapan Blok Operator • No. 19",
+                tanya: "Seorang siswa ingin membuat program pengecek bilangan genap. Sebuah bilangan pada variabel <code>angka</code> dinyatakan <strong>genap</strong> apabila habis dibagi 2 (sisa baginya sama dengan 0). Susunan blok Operator yang tepat untuk kondisi tersebut adalah ....",
+                opsi: [
+                    "(angka + 2) = 0",
+                    "(angka mod 2) = 0",
+                    "(angka * 2) = 0",
+                    "(angka / 2) > 0"
+                ],
+                kunci: 1,
+                bahas: "Bilangan genap selalu memiliki sisa pembagian 0 jika dibagi 2, sehingga dituliskan <code class='font-mono'>(angka mod 2) = 0</code>."
+            },
+            {
+                no: 20,
+                topik: "Penerapan Blok Operator • No. 20",
+                tanya: "Dalam permainan kuis interaktif, pemain dinyatakan menang jika berhasil menjawab soal bonus <strong>atau</strong> mengumpulkan poin minimal 100. Blok logika yang tepat untuk menghubungkan kedua syarat tersebut adalah ....",
+                opsi: [
+                    "Operator <strong>dan (and)</strong>",
+                    "Operator <strong>atau (or)</strong>",
+                    "Operator <strong>bukan (not)</strong>",
+                    "Operator <strong>gabung (join)</strong>"
+                ],
+                kunci: 1,
+                bahas: "Operator <code>atau (or)</code> menghasilkan nilai Benar (<em>True</em>) apabila salah satu atau kedua kondisi terpenuhi."
+            },
+            {
+                no: 21,
+                topik: "Menyusun My Blocks • No. 21",
+                tanya: "Dina membuat game di mana karakter kucing harus melakukan gerakan melompat (naik 50 langkah, tunggu 0,2 detik, turun 50 langkah, bunyikan efek lompat) di 6 level yang berbeda. Cara paling efektif agar Dina tidak menyusun ulang keempat blok tersebut sebanyak 6 kali adalah ....",
+                opsi: [
+                    "Membuat prosedur baru menggunakan fitur <strong>My Blocks</strong> bernama <code>Lompat</code>",
+                    "Membuat 6 proyek Scratch yang terpisah untuk setiap level",
+                    "Menghapus semua gerakan melompat di level 2 sampai 6",
+                    "Mengganti semua blok gerakan dengan blok komentar"
+                ],
+                kunci: 0,
+                bahas: "Fitur <strong>My Blocks</strong> memungkinkan sekumpulan instruksi berulang dibungkus menjadi satu blok prosedur (misal: <code>Lompat</code>) yang dapat dipanggil kapan saja."
+            },
+            {
+                no: 22,
+                topik: "Menyusun My Blocks • No. 22",
+                tanya: "Ketika kita membuat sebuah blok baru di menu <strong>My Blocks</strong>, secara otomatis muncul blok topi berwarna pink bertuliskan <code>define [Nama_Blok]</code> di area skrip. Fungsi blok <code>define</code> tersebut adalah ....",
+                opsi: [
+                    "Menghapus karakter dari panggung (stage)",
+                    "Tempat menyusun rincian perintah yang akan dijalankan saat My Block tersebut dipanggil",
+                    "Mengubah warna latar belakang menjadi hitam",
+                    "Menghentikan seluruh timer permainan"
+                ],
+                kunci: 1,
+                bahas: "Blok topi <code>define</code> berfungsi mendefinisikan isi algoritma/rincian blok perintah yang akan dieksekusi setiap kali <em>My Block</em> dipanggil."
+            },
+            {
+                no: 23,
+                topik: "Menyusun My Blocks • No. 23",
+                tanya: "Andi membuat prosedur <span class='scratch-myblock'>🧩 Gambar_Segitiga <span class='scratch-input'>panjang_sisi</span></span> dengan menambahkan input angka <code>panjang_sisi</code>. Keuntungan menambahkan parameter/input pada My Block tersebut adalah ....",
+                opsi: [
+                    "Prosedur hanya bisa menggambar segitiga dengan ukuran 10 langkah saja",
+                    "Satu My Block yang sama dapat digunakan untuk menggambar berbagai ukuran segitiga hanya dengan mengisi angka inputnya",
+                    "Program menjadi tidak bisa dijalankan di komputer lain",
+                    "Menghapus fungsi operator perkalian"
+                ],
+                kunci: 1,
+                bahas: "Parameter/input membuat <em>My Blocks</em> lebih fleksibel karena nilai ukurannya dapat diubah-ubah setiap kali blok tersebut dipanggil."
+            },
+            {
+                no: 24,
+                topik: "Peran My Blocks • No. 24",
+                tanya: "Peran utama penggunaan <strong>My Blocks</strong> terhadap struktur program yang memiliki ratusan baris blok kode adalah ....",
+                opsi: [
+                    "Membuat program menjadi modular, lebih ringkas, rapi, dan mudah dibaca alurnya",
+                    "Memperlambat kinerja prosesor komputer secara drastis",
+                    "Menyembunyikan kesalahan agar program tidak pernah berhenti",
+                    "Mengubah semua variabel menjadi teks"
+                ],
+                kunci: 0,
+                bahas: "<em>My Blocks</em> menerapkan konsep pemrograman modular sehingga skrip utama tampak rapi, terstruktur, dan mudah dipahami."
+            },
+            {
+                no: 25,
+                topik: "Peran My Blocks • No. 25",
+                tanya: "Saat menguji game buatannya, Riko menyadari tinggi lompatan karakternya terlalu rendah di 8 tempat berbeda dalam program. Karena Riko sudah menggunakan <code>My Block: Lompat</code> sejak awal, langkah perbaikan (<em>debugging</em>) yang perlu ia lakukan adalah ....",
+                opsi: [
+                    "Mengubah nilai ketinggian pada 1 blok <code>define Lompat</code> saja, maka seluruh panggilan otomatis ikut berubah",
+                    "Mencari dan mengubah satu per satu di 8 tempat yang berbeda secara manual",
+                    "Menghapus seluruh proyek dan membuat ulang dari awal",
+                    "Mengganti semua blok Operator menjadi blok Suara"
+                ],
+                kunci: 0,
+                bahas: "Efisiensi utama <em>My Blocks</em> dalam <em>debugging</em> adalah cukup memperbaiki logika di satu blok <code>define</code>, dan semua pemanggilan blok tersebut otomatis terbarui."
+            }
+        ];
+
+        // BAGIAN B: 10 SOAL MENJODOHKAN (NO 26 - 35 SESUAI PEMETAAN KISI-KISI)
+        // 26: Konsep berpikir komputasional
+        // 27-28: 4 Pilar BK dalam kehidupan sehari-hari
+        // 29: Struktur algoritma (percabangan, perulangan, kondisi)
+        // 30: Flowchart sederhana
+        // 31: Pentingnya pengelolaan data
+        // 32: Fungsi & cara kerja macam-macam blok Operator
+        // 33: Penggunaan blok Operator untuk perhitungan/pengambilan keputusan
+        // 34: Menyusun My Blocks untuk menyederhanakan program
+        // 35: Peran My Blocks dalam struktur & efisiensi program
+        const jodohOptions = [
+            { id: "A", text: "Berpikir Komputasional" },
+            { id: "B", text: "Dekomposisi" },
+            { id: "C", text: "Abstraksi" },
+            { id: "D", text: "Percabangan (If - Then - Else)" },
+            { id: "E", text: "Simbol Decision (Belah Ketupat)" },
+            { id: "F", text: "Pengelolaan Data" },
+            { id: "G", text: "Operator Modulus (mod)" },
+            { id: "H", text: "Operator Logika dan (and)" },
+            { id: "I", text: "Blok Define (Topi Pink)" },
+            { id: "J", text: "Modularitas & Reusability" }
+        ];
+
+        const jodohData = [
+            { no: 26, topik: "Kisi-kisi No. 26", soal: "Metode pemecahan masalah secara sistematis, logis, dan terstruktur agar dapat diselesaikan secara efektif dan efisien.", kunci: "A", bahas: "Berpikir Komputasional adalah cara berpikir sistematis dan logis untuk menyelesaikan persoalan." },
+            { no: 27, topik: "Kisi-kisi No. 27", soal: "Pilar berpikir komputasional berupa pemecahan proyek pembuatan aplikasi besar menjadi tugas-tugas kecil (desain, koding, uji coba).", kunci: "B", bahas: "Dekomposisi memecah masalah besar menjadi bagian-bagian kecil." },
+            { no: 28, topik: "Kisi-kisi No. 28", soal: "Pilar berpikir komputasional berupa penyaringan informasi inti dan pengabaian detail yang tidak relevan dengan masalah.", kunci: "C", bahas: "Abstraksi memfokuskan perhatian pada hal penting saja." },
+            { no: 29, topik: "Kisi-kisi No. 29", soal: "Struktur algoritma yang menjalankan aksi berbeda bergantung pada terpenuhi atau tidaknya suatu syarat kondisi.", kunci: "D", bahas: "Percabangan (Selection / If-Then-Else) memilih jalur berdasarkan syarat kondisi." },
+            { no: 30, topik: "Kisi-kisi No. 30", soal: "Simbol flowchart yang digunakan untuk menguji pertanyaan logika dengan dua cabang keluaran Ya atau Tidak.", kunci: "E", bahas: "Simbol belah ketupat (Decision) mewakili percabangan keputusan." },
+            { no: 31, topik: "Kisi-kisi No. 31", soal: "Proses mengumpulkan, mengelompokkan, mengurutkan, dan menyajikan fakta agar bermanfaat untuk pengambilan keputusan.", kunci: "F", bahas: "Pengelolaan data mengubah data mentah menjadi informasi bermakna." },
+            { no: 32, topik: "Kisi-kisi No. 32", soal: "Blok Operator berwarna hijau yang berfungsi menghitung sisa hasil pembagian dua bilangan.", kunci: "G", bahas: "Operator mod menghitung sisa bagi, contoh: 11 mod 3 = 2." },
+            { no: 33, topik: "Kisi-kisi No. 33", soal: "Blok Operator logika yang hanya menghasilkan nilai Benar (True) jika kedua kondisi yang dihubungkan bernilai Benar.", kunci: "H", bahas: "Operator dan (and) menuntut kedua kondisi bernilai True." },
+            { no: 34, topik: "Kisi-kisi No. 34", soal: "Kepala blok pada My Blocks tempat menyusun rincian perintah yang akan dieksekusi saat prosedur dipanggil.", kunci: "I", bahas: "Blok Define adalah tempat mendefinisikan isi perintah prosedur My Blocks." },
+            { no: 35, topik: "Kisi-kisi No. 35", soal: "Manfaat utama My Blocks yang memungkinkan satu blok kode digunakan berulang kali serta membuat skrip lebih rapi.", kunci: "J", bahas: "Modularitas (rapi/terstruktur) dan Reusability (dapat dipakai ulang) adalah peran utama My Blocks." }
+        ];
+
+        // BAGIAN C: 5 SOAL URAIAN (NO 36 - 40 SESUAI PEMETAAN KISI-KISI)
+        // 36: Penerapan dekomposisi, pengenalan pola, abstraksi, algoritma dalam kehidupan sehari-hari
+        // 37: Membuat flowchart sederhana untuk menyelesaikan masalah berbasis algoritma
+        // 38: Menjelaskan pentingnya pengelolaan data dalam berbagai aspek kehidupan
+        // 39: Menggunakan blok Operator dalam pembuatan program untuk perhitungan atau pengambilan keputusan
+        // 40: Merefleksikan peran My Blocks dalam meningkatkan struktur dan efisiensi program
+        const uraianData = [
+            {
+                no: 36,
+                topik: "Uraian No. 36 • 4 Pilar Berpikir Komputasional",
+                soal: "Kelas VII-A berencana mengadakan kegiatan bakti sosial pembagian paket sembako kepada warga sekitar sekolah. Jelaskan bagaimana kamu menerapkan keempat pilar Berpikir Komputasional (<strong>Dekomposisi, Pengenalan Pola, Abstraksi, dan Algoritma</strong>) agar kegiatan bakti sosial tersebut berjalan lancar dan efisien!",
+                kunci: "• <strong>Dekomposisi:</strong> Memecah persiapan bakti sosial menjadi tugas-tugas kecil seperti tim penggalangan dana, tim belanja sembako, tim pengemasan paket, dan tim penyaluran.\n• <strong>Pengenalan Pola:</strong> Mengamati jumlah kebutuhan pokok yang biasa dikonsumsi keluarga (beras, minyak, gula) sehingga isi setiap paket dibuat seragam sesuai kebutuhan umum.\n• <strong>Abstraksi:</strong> Fokus mencatat data penting penerima bantuan (nama kepala keluarga, alamat rumah, jumlah anggota keluarga) dan mengabaikan informasi yang tidak relevan seperti warna rumah atau hobi.\n• <strong>Algoritma:</strong> Menyusun urutan langkah kerja secara runtut: mengumpulkan dana → membeli barang → mengemas paket → membagikan sesuai daftar penerima → membuat laporan.",
+                bahas: "Rubrik Penilaian: Menjelaskan keempat pilar dengan contoh penerapan yang tepat dan kontekstual pada kasus bakti sosial."
+            },
+            {
+                no: 37,
+                topik: "Uraian No. 37 • Flowchart Sederhana Berbasis Algoritma",
+                soal: "Sebuah mesin tiket otomatis di wahana bermain memiliki aturan: pengunjung diperbolehkan naik wahana <em>Roller Coaster</em> <strong>jika tinggi badannya minimal 140 cm</strong> (tampilkan pesan \"Boleh Naik\"). Jika tinggi badannya kurang dari 140 cm, maka tampilkan pesan \"Maaf, Belum Cukup Tinggi\".\nTuliskan urutan alur <strong>Flowchart</strong> dari awal hingga akhir lengkap dengan keterangan nama simbol yang digunakan pada setiap langkah!",
+                kunci: "<strong>Urutan Alur Flowchart & Simbolnya:</strong>\n1. <strong>[Terminator]</strong> Mulai (Start).\n2. <strong>[Input/Output - Jajar Genjang]</strong> Input nilai <code>Tinggi_Badan</code> pengunjung.\n3. <strong>[Decision - Belah Ketupat]</strong> Uji kondisi: Apakah <code>Tinggi_Badan >= 140</code>?\n   • Jika <strong>Ya (True)</strong> → <strong>[Input/Output - Jajar Genjang]</strong> Tampilkan pesan <code>\"Boleh Naik\"</code>.\n   • Jika <strong>Tidak (False)</strong> → <strong>[Input/Output - Jajar Genjang]</strong> Tampilkan pesan <code>\"Maaf, Belum Cukup Tinggi\"</code>.\n4. <strong>[Terminator]</strong> Selesai (End).",
+                bahas: "Rubrik Penilaian: Ketepatan urutan logika percabangan dan ketepatan penyebutan simbol Terminator, Input/Output, serta Decision."
+            },
+            {
+                no: 38,
+                topik: "Uraian No. 38 • Pentingnya Pengelolaan Data",
+                soal: "Mengapa <strong>pengelolaan data</strong> yang rapi dan akurat sangat penting dalam kehidupan sehari-hari? Berikan <strong>2 (dua) contoh nyata</strong> manfaat pengelolaan data di lingkungan sekolah atau masyarakat, serta jelaskan dampak yang terjadi jika data tersebut tidak dikelola dengan baik!",
+                kunci: "<strong>Alasan Pentingnya Pengelolaan Data:</strong> Pengelolaan data mengubah kumpulan fakta mentah menjadi informasi yang akurat dan mudah dicari sebagai dasar pengambilan keputusan yang tepat.\n\n<strong>2 Contoh Nyata & Dampak Jika Tidak Dikelola:</strong>\n1. <strong>Data Nilai & Presensi Siswa di Sekolah:</strong> Memudahkan guru memantau perkembangan belajar dan menentukan kenaikan kelas. <em>Dampak jika berantakan:</em> Kesalahan penulisan nilai rapor atau siswa yang rajin tercatat alpa.\n2. <strong>Data Rekam Medis Pasien di Puskesmas/Rumah Sakit:</strong> Membantu dokter mengetahui riwayat penyakit dan alergi obat pasien. <em>Dampak jika berantakan:</em> Risiko salah pemberian obat atau keterlambatan penanganan darurat.",
+                bahas: "Rubrik Penilaian: Menjelaskan urgensi pengelolaan data, memberikan 2 contoh nyata yang relevan, dan menganalisis dampaknya."
+            },
+            {
+                no: 39,
+                topik: "Uraian No. 39 • Penerapan Blok Operator dalam Pengambilan Keputusan",
+                soal: "Kamu diminta membuat program penentuan kelulusan lomba koding berbasis blok. Peserta dinyatakan <strong>\"LOLOS FINAL\"</strong> apabila memenuhi syarat berikut:\n• Skor Proyek (variabel <code>skor_proyek</code>) <strong>lebih dari 85</strong>, DAN\n• Jumlah Kesalahan/Bug (variabel <code>jumlah_bug</code>) <strong>sama dengan 0</strong>.\nJika salah satu syarat tidak terpenuhi, peserta mendapat status <strong>\"PESERTA PARTISIPASI\"</strong>.\nTuliskan susunan blok logika (<code>if - then - else</code> beserta blok <strong>Operator</strong> yang digunakan) untuk menyelesaikan kasus tersebut!",
+                kunci: "<strong>Susunan Blok Kode (Pseudocode / Scratch Blocks):</strong>\n• Gunakan blok kontrol <code>jika [kondisi] maka ... jika tidak ...</code>\n• Pada bagian <code>[kondisi]</code>, masukkan blok Operator logika <strong>dan (and)</strong> yang menggabungkan dua blok Operator perbandingan:\n  1. Sisi kiri: <code class='font-mono'>(skor_proyek > 85)</code>\n  2. Sisi kanan: <code class='font-mono'>(jumlah_bug = 0)</code>\n• Susunan lengkap:\n  <code>jika &lt;(skor_proyek &gt; 85) dan (jumlah_bug = 0)&gt; maka</code>\n  <code>    katakan \"LOLOS FINAL\"</code>\n  <code>jika tidak</code>\n  <code>    katakan \"PESERTA PARTISIPASI\"</code>",
+                bahas: "Rubrik Penilaian: Ketepatan memilih operator perbandingan (> dan =), operator logika (dan/and), serta struktur percabangan if-else."
+            },
+            {
+                no: 40,
+                topik: "Uraian No. 40 • Refleksi Peran My Blocks dalam Efisiensi Program",
+                soal: "Bayangkan kamu sedang membuat animasi tarian daerah di Scratch yang terdiri dari 4 gerakan dasar (Langkah Kanan, Langkah Kiri, Tepuk Tangan, Berputar), dan keempat gerakan tersebut diulang puluhan kali dalam urutan kombinasi yang berbeda. Jelaskan <strong>3 (tiga) keuntungan utama</strong> menggunakan fitur <strong>My Blocks</strong> dibandingkan menyusun semua blok gerakan secara langsung dalam satu skrip panjang!",
+                kunci: "<strong>3 Keuntungan Utama Menggunakan My Blocks:</strong>\n1. <strong>Efisiensi & Dapat Digunakan Ulang (Reusability):</strong> Setiap gerakan dasar cukup disusun satu kali di dalam blok <code>define</code>, lalu dapat dipanggil puluhan kali hanya dengan satu blok ringkas.\n2. <strong>Struktur Program Rapi & Mudah Dibaca (Modularitas):</strong> Skrip utama menjadi jauh lebih pendek, terorganisir berdasarkan nama gerakan (misal: <code>Tepuk_Tangan</code>), sehingga mudah dipahami alurnya.\n3. <strong>Mempermudah Perbaikan & Modifikasi (Debugging):</strong> Jika ingin mengubah kecepatan putaran atau jumlah langkah pada gerakan tertentu, cukup mengedit satu blok <code>define</code> tanpa harus mencari dan mengubah puluhan baris skrip utama.",
+                bahas: "Rubrik Penilaian: Menyebutkan dan merefleksikan aspek reusability, modularitas/kerapian kode, dan kemudahan debugging."
+            }
+        ];
+
+        // State Kuis
+        let userPg = {};
+        let userJodoh = {};
+        let isCorrected = false;
+
+        // Timer 90 Menit
+        let totalSecs = 90 * 60;
+        let timerInterval = null;
+        let timerRunning = false;
+
+        // ===================================================================
+        // RENDER SOAL
+        // ===================================================================
+        function renderPG() {
+            const container = document.getElementById('pg-list');
+            const letters = ['A', 'B', 'C', 'D'];
+            container.innerHTML = pgData.map(q => {
+                const chosen = userPg[q.no];
+                const opsiHtml = q.opsi.map((opt, idx) => {
+                    let style = "border-slate-200 bg-white hover:bg-sky-50/70 hover:border-sky-300 text-slate-700";
+                    let badge = "bg-slate-100 text-slate-700";
+
+                    if (!isCorrected && chosen === idx) {
+                        style = "border-sky-500 bg-sky-50 text-sky-950 ring-2 ring-sky-400/30";
+                        badge = "bg-sky-600 text-white";
+                    } else if (isCorrected) {
+                        if (idx === q.kunci) {
+                            style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+                            badge = "bg-emerald-600 text-white";
+                        } else if (chosen === idx && idx !== q.kunci) {
+                            style = "border-rose-400 bg-rose-50 text-rose-900";
+                            badge = "bg-rose-500 text-white";
+                        } else {
+                            style = "border-slate-200 bg-slate-50/60 text-slate-400";
+                        }
+                    }
+
+                    return `
+                        <button type="button" onclick="choosePg(${q.no}, ${idx})"
+                                class="w-full text-left p-3 sm:p-3.5 rounded-2xl border transition-all flex items-center gap-3 ${style}">
+                            <span class="w-7 h-7 rounded-xl font-mono font-extrabold text-xs flex items-center justify-center shrink-0 ${badge}">
+                                ${letters[idx]}
+                            </span>
+                            <span class="text-xs sm:text-sm leading-relaxed">${opt}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                const bahasBox = isCorrected ? `
+                    <div class="mt-4 p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-950 leading-relaxed">
+                        <span class="font-extrabold text-sky-700">💡 Pembahasan (Kunci: ${letters[q.kunci]}):</span><br>${q.bahas}
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="bg-white rounded-3xl border border-sky-200/80 p-5 sm:p-6 card-elevated">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 font-mono text-xs font-extrabold">Soal No. ${q.no}</span>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${q.topik}</span>
+                        </div>
+                        <div class="font-semibold text-slate-800 text-sm sm:text-base whitespace-pre-line leading-relaxed mb-4">${q.tanya}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${opsiHtml}
+                        </div>
+                        ${bahasBox}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderJodoh() {
+            const container = document.getElementById('jodoh-list');
+            container.innerHTML = jodohData.map(q => {
+                const val = userJodoh[q.no] || "";
+                let selectStyle = "border-purple-300 bg-purple-50/30 text-slate-800";
+                if (isCorrected) {
+                    if (val === q.kunci) {
+                        selectStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold";
+                    } else {
+                        selectStyle = "border-rose-400 bg-rose-50 text-rose-900 font-bold";
+                    }
+                }
+
+                const options = `<option value="">-- Pilih Pasangan Jawaban --</option>` + jodohOptions.map(o => {
+                    return `<option value="${o.id}" ${val === o.id ? 'selected' : ''}>${o.id}. ${o.text}</option>`;
+                }).join('');
+
+                const bahasBox = isCorrected ? `
+                    <div class="mt-2.5 text-xs text-purple-950 bg-purple-50 px-3.5 py-2 rounded-xl border border-purple-200">
+                        <strong>Kunci (${q.kunci}):</strong> ${q.bahas}
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200/90 hover:border-purple-300 transition bg-white">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded-xl bg-purple-100 text-purple-900 font-mono font-extrabold text-xs shrink-0 mt-0.5">
+                                    No. ${q.no}
+                                </span>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">${q.soal}</p>
+                            </div>
+                            <select onchange="chooseJodoh(${q.no}, this.value)"
+                                    class="w-full md:w-72 p-2.5 rounded-xl border text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-purple-400 ${selectStyle}">
+                                ${options}
+                            </select>
+                        </div>
+                        ${bahasBox}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderUraian() {
+            const container = document.getElementById('uraian-list');
+            container.innerHTML = uraianData.map(q => {
+                return `
+                    <div class="bg-white rounded-3xl border border-pink-200/80 p-5 sm:p-6 card-elevated">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-900 font-mono text-xs font-extrabold">Uraian No. ${q.no}</span>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${q.topik}</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-800 whitespace-pre-line leading-relaxed mb-4">${q.soal}</div>
+                        <textarea rows="3" placeholder="Tuliskan jawaban dan langkah penyelesaianmu di sini..."
+                                  class="w-full p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 text-xs sm:text-sm focus:outline-none focus:border-pink-400 focus:bg-white transition"></textarea>
+                        <div class="mt-3 flex justify-end">
+                            <button type="button" onclick="toggleUraianKey(${q.no})"
+                                    class="px-4 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-900 font-bold text-xs border border-pink-200 transition flex items-center gap-1.5">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                <span>Tampilkan Kunci & Pembahasan</span>
+                            </button>
+                        </div>
+                        <div id="uraian-ans-${q.no}" class="hidden mt-4 p-4 rounded-2xl bg-pink-50/70 border border-pink-200 text-xs sm:text-sm text-slate-800 space-y-2 leading-relaxed">
+                            <div class="whitespace-pre-line">${q.kunci}</div>
+                            <div class="pt-2 border-t border-pink-200/70 text-xs text-slate-600">
+                                <strong>Catatan Rubrik:</strong> ${q.bahas}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===================================================================
+        // INTERACTION HANDLERS
+        // ===================================================================
+        function choosePg(no, idx) {
+            if (isCorrected) return;
+            userPg[no] = idx;
+            updateStats();
+            renderPG();
+        }
+
+        function chooseJodoh(no, val) {
+            if (isCorrected) return;
+            if (val === "") {
+                delete userJodoh[no];
+            } else {
+                userJodoh[no] = val;
+            }
+            updateStats();
+        }
+
+        function toggleUraianKey(no) {
+            document.getElementById(`uraian-ans-${no}`).classList.toggle('hidden');
+        }
+
+        function updateStats() {
+            const answered = Object.keys(userPg).length + Object.keys(userJodoh).length;
+            document.getElementById('prog-text').textContent = `${answered}/35`;
+
+            let correct = 0;
+            pgData.forEach(q => { if (userPg[q.no] === q.kunci) correct++; });
+            jodohData.forEach(q => { if (userJodoh[q.no] === q.kunci) correct++; });
+            document.getElementById('score-text').textContent = `${correct}/35`;
+            return correct;
+        }
+
+        function checkAllAnswers() {
+            isCorrected = true;
+            const correct = updateStats();
+            const nilai = Math.round((correct / 35) * 100);
+            renderPG();
+            renderJodoh();
+            uraianData.forEach(q => {
+                document.getElementById(`uraian-ans-${q.no}`).classList.remove('hidden');
+            });
+
+            const banner = document.getElementById('eval-banner');
+            const title = document.getElementById('eval-title');
+            const desc = document.getElementById('eval-desc');
+            const badge = document.getElementById('eval-badge');
+            banner.classList.remove('hidden');
+            badge.textContent = `Nilai Objektif: ${nilai}`;
+
+            if (nilai >= 80) {
+                title.textContent = `🎉 Luar Biasa! Kamu Benar ${correct} dari 35 Soal Objektif!`;
+                desc.textContent = "Penguasaan materi Koding & AI kamu sudah sangat siap untuk ASAS besok!";
+            } else if (nilai >= 65) {
+                title.textContent = `👍 Bagus! Kamu Benar ${correct} dari 35 Soal Objektif.`;
+                desc.textContent = "Yuk cek pembahasan di bawah setiap soal untuk menyempurnakan pemahamanmu.";
+            } else {
+                title.textContent = `💪 Terus Semangat! Kamu Benar ${correct} dari 35 Soal Objektif.`;
+                desc.textContent = "Pelajari kembali rangkuman materi dan pembahasan di bawah ini sebelum ujian besok!";
+            }
+            showToast(`Koreksi selesai! Skor objektif kamu: ${correct}/35 (Nilai ${nilai}).`);
+        }
+
+        function resetQuiz() {
+            userPg = {};
+            userJodoh = {};
+            isCorrected = false;
+            document.getElementById('eval-banner').classList.add('hidden');
+            updateStats();
+            renderPG();
+            renderJodoh();
+            renderUraian();
+            lucide.createIcons();
+            showToast("Seluruh jawaban latihan telah di-reset.");
+        }
+
+        // Switch Main Tab
+        function switchTab(tab) {
+            const tabs = ['rangkuman', 'simulasi', 'soal'];
+            tabs.forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    view.classList.remove('hidden');
+                    btn.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-sky-700 shadow-sm";
+                } else {
+                    view.classList.add('hidden');
+                    btn.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-sky-700";
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Filter & Search Materi
+        function filterMateri(bab, btn) {
+            document.querySelectorAll('.materi-btn').forEach(b => {
+                b.classList.remove('bg-sky-600', 'text-white', 'shadow-sm');
+                b.classList.add('bg-sky-50', 'text-sky-900');
+            });
+            btn.classList.remove('bg-sky-50', 'text-sky-900');
+            btn.classList.add('bg-sky-600', 'text-white', 'shadow-sm');
+
+            document.querySelectorAll('.materi-card').forEach(card => {
+                card.classList.toggle('hidden', bab !== 'all' && card.dataset.bab !== bab);
+            });
+        }
+
+        function searchMateri(keyword) {
+            const kw = keyword.toLowerCase().trim();
+            document.querySelectorAll('.materi-card').forEach(card => {
+                if (!kw) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.toggle('hidden', !card.innerText.toLowerCase().includes(kw));
+                }
+            });
+        }
+
+        // Filter Soal
+        function filterSoal(type) {
+            document.querySelectorAll('.soal-btn').forEach(b => {
+                b.classList.remove('bg-sky-600', 'text-white', 'shadow-sm');
+                b.classList.add('bg-sky-50', 'text-sky-900');
+            });
+            const active = document.getElementById(`f-soal-${type}`);
+            active.classList.remove('bg-sky-50', 'text-sky-900');
+            active.classList.add('bg-sky-600', 'text-white', 'shadow-sm');
+
+            document.getElementById('sec-pg').classList.toggle('hidden', type !== 'all' && type !== 'pg');
+            document.getElementById('sec-jodoh').classList.toggle('hidden', type !== 'all' && type !== 'jodoh');
+            document.getElementById('sec-uraian').classList.toggle('hidden', type !== 'all' && type !== 'uraian');
+        }
+
+        // Mini Lab 1: Operator Sandbox
+        function runOperatorLab() {
+            const a = parseFloat(document.getElementById('lab-val-a').value) || 0;
+            const b = parseFloat(document.getElementById('lab-val-b').value) || 0;
+
+            ['disp-a1', 'disp-a2', 'disp-a3', 'disp-a4'].forEach(id => document.getElementById(id).textContent = a);
+            ['disp-b1', 'disp-b2', 'disp-b3', 'disp-b4'].forEach(id => document.getElementById(id).textContent = b);
+
+            document.getElementById('res-add').textContent = a + b;
+            document.getElementById('res-mod').textContent = b !== 0 ? (a % b) : "Error (÷0)";
+
+            const isAndTrue = (a > 10) && (b === 4);
+            const elAnd = document.getElementById('res-and');
+            elAnd.textContent = isAndTrue ? "TRUE" : "FALSE";
+            elAnd.className = isAndTrue
+                ? "font-mono font-extrabold text-sm px-3 py-1 rounded-xl border bg-emerald-600 text-white border-emerald-700"
+                : "font-mono font-extrabold text-sm px-3 py-1 rounded-xl border bg-rose-500 text-white border-rose-600";
+
+            const isNotTrue = !(a < b);
+            const elNot = document.getElementById('res-not');
+            elNot.textContent = isNotTrue ? "TRUE" : "FALSE";
+            elNot.className = isNotTrue
+                ? "font-mono font-extrabold text-sm px-3 py-1 rounded-xl border bg-emerald-600 text-white border-emerald-700"
+                : "font-mono font-extrabold text-sm px-3 py-1 rounded-xl border bg-rose-500 text-white border-rose-600";
+        }
+
+        // Mini Lab 2: Flowchart Info
+        function showFlowInfo(name, desc) {
+            const box = document.getElementById('flow-info-box');
+            box.innerHTML = `<strong class="text-amber-900">🔷 ${name}:</strong> ${desc}`;
+        }
+
+        // Timer Functions
+        function updateTimerDisplay() {
+            const m = Math.floor(totalSecs / 60).toString().padStart(2, '0');
+            const s = (totalSecs % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${m}:${s}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('btn-timer');
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                btn.textContent = "Lanjut";
+            } else {
+                timerRunning = true;
+                btn.textContent = "Jeda";
+                timerInterval = setInterval(() => {
+                    if (totalSecs > 0) {
+                        totalSecs--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        btn.textContent = "Habis";
+                        showToast("Waktu simulasi 90 menit selesai!");
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            totalSecs = 90 * 60;
+            updateTimerDisplay();
+            document.getElementById('btn-timer').textContent = "Mulai";
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        // Initialize
+        window.onload = function() {
+            renderPG();
+            renderJodoh();
+            renderUraian();
+            runOperatorLab();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
